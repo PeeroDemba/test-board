@@ -1,23 +1,6 @@
 "use client";
 
-import {
-  Bell,
-  ChartPie,
-  ChartSpline,
-  ChevronsUpDown,
-  CircleDollarSign,
-  FileText,
-  FolderOpen,
-  Handshake,
-  Home,
-  LogOut,
-  PanelRightOpen,
-  Search,
-  Settings,
-  TextAlignJustify,
-  Users,
-  X,
-} from "lucide-react";
+import { ChevronsUpDown, Search, TextAlignJustify, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -36,42 +19,103 @@ export default function DashboardLayout({
     {
       name: "Home",
       path: "/",
-      icon: <Home size={18} />,
+      icon: (
+        <Image src="/images/home-04.svg" alt="Home" width={18} height={18} />
+      ),
+      activeIcon: (
+        <Image src="/images/home-02.svg" alt="Home" width={18} height={18} />
+      ),
     },
     {
       name: "Capital",
       path: "/capital",
-      icon: <CircleDollarSign size={18} />,
+      icon: (
+        <Image
+          src="/images/money-receive-circle.svg"
+          alt="Capital"
+          width={18}
+          height={18}
+        />
+      ),
+      activeIcon: null,
     },
     {
       name: "Operations",
       path: "/operations",
-      icon: <ChartSpline size={18} />,
+      icon: (
+        <Image
+          src="/images/analysis-text-link.svg"
+          alt="Operations"
+          width={18}
+          height={18}
+        />
+      ),
+      activeIcon: null,
     },
     {
       name: "Cap Table",
       path: "/cap-table",
-      icon: <ChartPie size={18} />,
+      icon: (
+        <Image
+          src="/images/pie-chart.svg"
+          alt="Cap Table"
+          width={18}
+          height={18}
+        />
+      ),
+      activeIcon: null,
     },
     {
       name: "Regulatory",
       path: "/regulatory",
-      icon: <FileText size={18} />,
+      icon: (
+        <Image
+          src="/images/file-01.svg"
+          alt="Regulatory"
+          width={18}
+          height={18}
+        />
+      ),
+      activeIcon: null,
     },
     {
       name: "Data Room",
       path: "/data-room",
-      icon: <FolderOpen size={18} />,
+      icon: (
+        <Image
+          src="/images/folder-library.svg"
+          alt="Data Room"
+          width={18}
+          height={18}
+        />
+      ),
+      activeIcon: null,
     },
     {
       name: "Partner",
       path: "/partner",
-      icon: <Users size={18} />,
+      icon: (
+        <Image
+          src="/images/user-multiple.svg"
+          alt="Partner"
+          width={18}
+          height={18}
+        />
+      ),
+      activeIcon: null,
     },
     {
       name: "Collaboration",
       path: "/collaboration",
-      icon: <Handshake size={18} />,
+      icon: (
+        <Image
+          src="/images/user-switch.svg"
+          alt="Collaboration"
+          width={18}
+          height={18}
+        />
+      ),
+      activeIcon: null,
     },
   ];
 
@@ -104,9 +148,11 @@ export default function DashboardLayout({
               }}
               className="cursor-pointer border border-[#E5E5E5] h-6 w-6 p-1 flex items-center justify-center rounded-sm"
             >
-              <PanelRightOpen
-                size={16}
-                color="#A9A9A9"
+              <Image
+                src="/images/close-icon.svg"
+                alt="Close"
+                width={16}
+                height={16}
                 className={`${toggle ? "rotate-180" : "rotate-0"} transition-all duration-500`}
               />
             </button>
@@ -141,7 +187,7 @@ export default function DashboardLayout({
                   key={e.name}
                   className={`${toggle ? "gap-0 justify-center" : "gap-2 justify-start"} ${pathname.endsWith(e.path) ? "text-[#030712] bg-[#F9FAFB] rounded-lg" : "text-[#6B7280] bg-none"} flex items-center p-3`}
                 >
-                  <span>{e.icon}</span>
+                  {pathname.endsWith(e.path) ? e.activeIcon : e.icon}
                   <span className={`${toggle ? "hidden" : "block"}`}>
                     {e.name}
                   </span>
@@ -157,9 +203,14 @@ export default function DashboardLayout({
                 href="/settings"
                 className={`${toggle ? "gap-0 justify-center" : "gap-2 justify-start"} ${pathname.endsWith("/settings") ? "text-[#030712] bg-[#F9FAFB] rounded-lg" : "text-[#6B7280] bg-none"} flex items-center p-3`}
               >
-                <span>
-                  <Settings size={18} />
-                </span>
+                {pathname.endsWith("/settings") ? null : (
+                  <Image
+                    src="/images/setting-01.svg"
+                    alt="Settings"
+                    width={18}
+                    height={18}
+                  />
+                )}
                 <span className={`${toggle ? "hidden" : "block"}`}>
                   Settings
                 </span>
@@ -169,7 +220,12 @@ export default function DashboardLayout({
                 className={`${toggle ? "gap-0 justify-center" : "gap-2 justify-start"} w-full text-[#6B7280] flex items-center p-3`}
               >
                 <span>
-                  <LogOut size={18} />
+                  <Image
+                    src="/images/logout-03.svg"
+                    alt="Logout"
+                    width={18}
+                    height={18}
+                  />
                 </span>
                 <span className={`${toggle ? "hidden" : "block"}`}>Logout</span>
               </button>
@@ -205,15 +261,18 @@ export default function DashboardLayout({
               className="block sm:hidden"
             />
             <p className="gap-3 justify-start w-full text-[#6B7280] sm:flex items-center p-3 hidden">
-              <span>
-                <Home size={18} />
-              </span>
+              <Image
+                src="/images/home-04.svg"
+                alt="Home"
+                width={18}
+                height={18}
+              />
               <span>Home</span>
             </p>
           </div>
           <div className="flex items-center gap-2 sm:gap-4">
             <div className="h-11 bg-[#F9FAFB] rounded-lg hidden lg:flex items-center gap-2 py-3 px-4 max-w-[383px]">
-              <Search size={18} />
+              <Search size={18} color="#141B34" />
               <input
                 type="text"
                 placeholder="Search your dashboard"
@@ -222,7 +281,12 @@ export default function DashboardLayout({
             </div>
             <p className="h-8 w-0.5 bg-[#E5E7EB] hidden lg:block"></p>
             <p className="w-10 h-10 bg-[#F9FBFB] flex items-center justify-center rounded-full">
-              <Bell size={24} />
+              <Image
+                src="/images/notification-03.svg"
+                alt="Notification"
+                width={24}
+                height={24}
+              />
             </p>
             <p className="h-10 bg-[#F9FBFB] flex items-center gap-1 justify-center p-2 w-[75px] rounded-[100px]">
               <Image
@@ -297,7 +361,7 @@ export default function DashboardLayout({
                         }}
                         className={`gap-2 justify-start ${pathname.endsWith(e.path) ? "text-[#030712] bg-[#F9FAFB] rounded-lg" : "text-[#6B7280] bg-none"} flex items-center p-3`}
                       >
-                        <span>{e.icon}</span>
+                        {pathname.endsWith(e.path) ? e.activeIcon : e.icon}
                         <span className={`${toggle ? "hidden" : "block"}`}>
                           {e.name}
                         </span>
@@ -314,9 +378,14 @@ export default function DashboardLayout({
                       }}
                       className={`gap-2 justify-start ${pathname.endsWith("/settings") ? "text-[#030712] bg-[#F9FAFB] rounded-lg" : "text-[#6B7280] bg-none"} flex items-center p-3`}
                     >
-                      <span>
-                        <Settings size={18} />
-                      </span>
+                      {pathname.endsWith("/settings") ? null : (
+                        <Image
+                          src="/images/setting-01.svg"
+                          alt="Settings"
+                          width={18}
+                          height={18}
+                        />
+                      )}
                       <span className="block">Settings</span>
                     </Link>
                     <button
@@ -327,7 +396,12 @@ export default function DashboardLayout({
                       className="gap-2 justify-start w-full text-[#6B7280] flex items-center p-3"
                     >
                       <span>
-                        <LogOut size={18} />
+                        <Image
+                          src="/images/logout-03.svg"
+                          alt="Logout"
+                          width={18}
+                          height={18}
+                        />
                       </span>
                       <span className="block">Logout</span>
                     </button>

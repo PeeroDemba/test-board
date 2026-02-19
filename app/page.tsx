@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronRight, MoveRight } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
@@ -78,6 +78,72 @@ export default function Home() {
     { key: "Management Fee", value: "2%" },
     { key: "Carry", value: "20%" },
     { key: "Created", value: "01-10-2026" },
+  ];
+
+  const NAVTrendEmpty = [
+    {
+      name: "Jan",
+      NAV: 0,
+      Targets: 0,
+    },
+    {
+      name: "Feb",
+      NAV: 0,
+      Targets: 0,
+    },
+    {
+      name: "March",
+      NAV: 0,
+      Targets: 0,
+    },
+    {
+      name: "Apr",
+      NAV: 0,
+      Targets: 0,
+    },
+    {
+      name: "May",
+      NAV: 0,
+      Targets: 0,
+    },
+    {
+      name: "Jun",
+      NAV: 0,
+      Targets: 0,
+    },
+  ];
+
+  const capitalFlowsEmpty = [
+    {
+      name: "Jan",
+      Outflows: 0,
+      Inflows: 0,
+    },
+    {
+      name: "Feb",
+      Outflows: 0,
+      Inflows: 0,
+    },
+    {
+      name: "Mar",
+      Outflows: 0,
+      Inflows: 0,
+    },
+    {
+      name: "Apr",
+      Outflows: 0,
+      Inflows: 0,
+    },
+    {
+      name: "May",
+      Outflows: 0,
+      Inflows: 0,
+    },
+    {
+      name: "Jun",
+      Outflows: 0,
+      Inflows: 0,
+    },
   ];
 
   const quickAccessEmpty = [
@@ -440,11 +506,62 @@ export default function Home() {
             </div>
           </div>
           <div className="grid lg:grid-cols-2 gap-4">
-            <div className="rounded-lg bg-white p-4 h-[310px]">
-              <p className="text-[14px] text-[#1F2937] font-semibold">
-                NAV Trend
-              </p>
-              <div className="flex flex-col gap-2 items-center h-full justify-center">
+            <div className="rounded-lg bg-white p-4 h-[310px] relative">
+              <div className="flex flex-col gap-4">
+                <p className="text-[14px] text-[#1F2937] font-semibold">
+                  NAV Trend
+                </p>
+                <div className="flex items-center gap-4">
+                  <div className="flex items-center gap-2">
+                    <p className="rounded-full w-2 h-2 bg-[#005AE7]"></p>
+                    <p className="text-[12px] text-[#4B5563]">NAV ($M)</p>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <p className="rounded-full w-2 h-2 bg-[#232325]"></p>
+                    <p className="text-[12px] text-[#4B5563]">Targets ($M)</p>
+                  </div>
+                </div>
+              </div>
+              <ResponsiveContainer width="100%" height="85%">
+                <LineChart data={NAVTrendEmpty} margin={{ top: 25 }}>
+                  <CartesianGrid
+                    horizontal={false}
+                    vertical={false}
+                    stroke="#F3F4F6"
+                  />
+                  <XAxis
+                    dataKey="name"
+                    tick={{ fontSize: 12, color: "#9CA3AF" }}
+                    axisLine={false}
+                    tickLine={false}
+                  />
+                  <YAxis
+                    width="auto"
+                    tick={{ fontSize: 12, color: "#9CA3AF" }}
+                    axisLine={false}
+                    tickLine={false}
+                  />
+                  <Line
+                    type="monotone"
+                    dataKey="NAV"
+                    stroke="#ffffff"
+                    strokeWidth={2}
+                    isAnimationActive={true}
+                    dot={false}
+                    activeDot={{ r: 5 }}
+                  />
+                  <Line
+                    type="monotone"
+                    dataKey="Targets"
+                    stroke="#ffffff"
+                    strokeWidth={2}
+                    isAnimationActive={true}
+                    dot={false}
+                    activeDot={{ r: 5 }}
+                  />
+                </LineChart>
+              </ResponsiveContainer>
+              <div className="flex flex-col z-30 gap-2 items-center h-full justify-center absolute top-0 left-0 w-full">
                 <Image
                   src="/images/empty2.svg"
                   alt="Empty State"
@@ -452,15 +569,80 @@ export default function Home() {
                   height={58}
                 />
                 <p className="text-[#111827] text-[14px] font-medium">
-                  No date available
+                  No data available
                 </p>
               </div>
             </div>
-            <div className="rounded-lg bg-white p-4 h-[310px]">
-              <p className="text-[14px] text-[#1F2937] font-semibold">
-                Capital Flow
-              </p>
-              <div className="flex flex-col gap-2 items-center h-full justify-center">
+            <div className="rounded-lg bg-white p-4 h-[310px] relative">
+              <div className="flex flex-col gap-4">
+                <p className="text-[14px] text-[#1F2937] font-semibold">
+                  Capital Flow
+                </p>
+                <div className="flex items-center gap-4">
+                  <div className="flex items-center gap-2">
+                    <p className="rounded-full w-2 h-2 bg-[#005AE7]"></p>
+                    <p className="text-[12px] text-[#4B5563]">Inflows ($M)</p>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <p className="rounded-full w-2 h-2 bg-[#232325]"></p>
+                    <p className="text-[12px] text-[#4B5563]">Outflows ($M)</p>
+                  </div>
+                </div>
+              </div>
+              <ResponsiveContainer width="100%" height="85%">
+                <BarChart
+                  data={capitalFlowsEmpty}
+                  margin={{
+                    top: 25,
+                  }}
+                >
+                  <CartesianGrid
+                    horizontal={false}
+                    vertical={false}
+                    stroke="#F3F4F6"
+                  />
+                  <XAxis
+                    dataKey="name"
+                    tick={{ fontSize: 12, color: "#9CA3AF" }}
+                    axisLine={false}
+                    tickLine={false}
+                  />
+                  <YAxis
+                    width="auto"
+                    tick={{ fontSize: 12, color: "#9CA3AF" }}
+                    tickLine={false}
+                    axisLine={false}
+                  />
+                  <Tooltip
+                    formatter={formatter}
+                    contentStyle={{
+                      borderRadius: 20,
+                      display: "flex",
+                      flexDirection: "column",
+                      justifyContent: "center",
+                      alignItems: "center",
+                    }}
+                    itemStyle={{
+                      textAlign: "center",
+                    }}
+                  />
+                  <Bar
+                    dataKey="Outflows"
+                    fill="#ffffff"
+                    isAnimationActive={true}
+                    barSize={12}
+                    radius={[10, 10, 0, 0]}
+                  />
+                  <Bar
+                    dataKey="Inflows"
+                    fill="#ffffff"
+                    isAnimationActive={true}
+                    barSize={12}
+                    radius={[10, 10, 0, 0]}
+                  />
+                </BarChart>
+              </ResponsiveContainer>
+              <div className="flex flex-col z-30 gap-2 items-center h-full justify-center absolute top-0 left-0 w-full">
                 <Image
                   src="/images/empty2.svg"
                   alt="Empty State"
@@ -468,7 +650,7 @@ export default function Home() {
                   height={58}
                 />
                 <p className="text-[#111827] text-[14px] font-medium">
-                  No date available
+                  No data available
                 </p>
               </div>
             </div>
@@ -495,16 +677,18 @@ export default function Home() {
                   <p className="py-4 px-4 bg-[#F3F4F6]">OWNERSHIP</p>
                   <p className="py-4 px-4 bg-[#F3F4F6]">STATUS</p>
                 </div>
-                <div className="flex flex-col gap-2 items-center justify-center h-[300px]">
-                  <Image
-                    src="/images/empty2.svg"
-                    alt="Empty State"
-                    width={58}
-                    height={58}
-                  />
-                  <p className="text-[#111827] text-[14px] font-medium">
-                    No date available
-                  </p>
+                <div className="flex items-center justify-center h-[300px] relative w-[740px]">
+                  <div className="flex flex-col gap-2 items-center justify-center h-full w-full absolute left-0 top-0">
+                    <Image
+                      src="/images/empty2.svg"
+                      alt="Empty State"
+                      width={58}
+                      height={58}
+                    />
+                    <p className="text-[#111827] text-[14px] font-medium">
+                      No data available
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>
@@ -534,7 +718,12 @@ export default function Home() {
                             </p>
                           </div>
                         </div>
-                        <MoveRight size={24} color="#6B7280" />
+                        <Image
+                          src="/images/arrow-right-02-round.svg"
+                          alt="Right Arrow"
+                          width={24}
+                          height={24}
+                        />
                       </div>
                     );
                   } else {
@@ -556,7 +745,12 @@ export default function Home() {
                             </p>
                           </div>
                         </div>
-                        <MoveRight size={24} color="#6B7280" />
+                        <Image
+                          src="/images/arrow-right-02-round.svg"
+                          alt="Right Arrow"
+                          width={24}
+                          height={24}
+                        />
                       </div>
                     );
                   }
@@ -837,7 +1031,12 @@ export default function Home() {
                             </p>
                           </div>
                         </div>
-                        <MoveRight size={24} color="#6B7280" />
+                        <Image
+                          src="/images/arrow-right-02-round.svg"
+                          alt="Right Arrow"
+                          width={24}
+                          height={24}
+                        />
                       </div>
                     );
                   } else {
@@ -859,7 +1058,12 @@ export default function Home() {
                             </p>
                           </div>
                         </div>
-                        <MoveRight size={24} color="#6B7280" />
+                        <Image
+                          src="/images/arrow-right-02-round.svg"
+                          alt="Right Arrow"
+                          width={24}
+                          height={24}
+                        />
                       </div>
                     );
                   }
